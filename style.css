@@ -1,0 +1,353 @@
+body {
+
+  margin: 0;
+
+  font-family: Arial;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #f5f7fa,
+    #dfe9f3,
+    #cfd9df,
+    #e2ebf0
+  );
+
+  background-size: 400% 400%;
+
+  animation: gradientMove 12s ease infinite;
+
+  color: #111;
+
+}
+
+.background {
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+}
+
+.background span {
+
+  position: absolute;
+
+  display: block;
+
+  font-size: 50px;
+
+  font-weight: bold;
+
+  color: rgba(0,0,0,0.45);
+
+  user-select: none;
+
+  animation: animateSymbols linear infinite;
+
+}
+
+.background span:nth-child(1){
+left:5%;
+top:90%;
+animation-duration:12s;
+}
+
+.background span:nth-child(2){
+left:15%;
+top:95%;
+animation-duration:15s;
+}
+
+.background span:nth-child(3){
+left:25%;
+top:92%;
+animation-duration:10s;
+}
+
+.background span:nth-child(4){
+left:35%;
+top:97%;
+animation-duration:18s;
+}
+
+.background span:nth-child(5){
+left:45%;
+top:93%;
+animation-duration:13s;
+}
+
+.background span:nth-child(6){
+left:55%;
+top:96%;
+animation-duration:20s;
+}
+
+.background span:nth-child(7){
+left:65%;
+top:94%;
+animation-duration:11s;
+}
+
+.background span:nth-child(8){
+left:75%;
+top:98%;
+animation-duration:17s;
+}
+
+.background span:nth-child(9){
+left:85%;
+top:91%;
+animation-duration:15s;
+}
+
+.background span:nth-child(10){
+left:95%;
+top:99%;
+animation-duration:19s;
+}
+
+@keyframes animateSymbols {
+
+  0% {
+
+    transform:
+    translateY(0)
+    rotate(0deg);
+
+    opacity: 0;
+
+  }
+
+  20% {
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    transform:
+    translateY(-120vh)
+    rotate(360deg);
+
+    opacity: 0;
+
+  }
+
+}
+.menu-btn {
+
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 35px;
+  cursor: pointer;
+  z-index: 2;
+
+}
+@keyframes gradientMove {
+
+  0% {
+
+    background-position: 0% 50%;
+
+  }
+
+  50% {
+
+    background-position: 100% 50%;
+
+  }
+
+  100% {
+
+    background-position: 0% 50%;
+
+  }
+
+}
+.sidebar {
+
+position: fixed;
+
+left: -270px;
+
+top: 0;
+
+width: 250px;
+
+height: 100%;
+
+padding: 20px;
+
+background: rgba(255,255,255,0.08);
+
+backdrop-filter: blur(20px);
+
+transition: 0.5s ease;
+
+z-index: 2;
+
+border-right:
+1px solid rgba(255,255,255,0.1);
+
+}
+
+.sidebar.active {
+
+  left: 0;
+
+}
+
+.sidebar button {
+
+  width: 100%;
+  margin-top: 15px;
+
+}
+
+.main-container {
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  height: 100vh;
+
+}
+
+.calculator {
+color: #111;
+width: 430px;
+padding: 20px;
+border-radius: 25px;
+
+background: rgba(255,255,255,0.08);
+
+backdrop-filter: blur(20px);
+
+box-shadow:
+0 0 30px rgba(0,255,255,0.2);
+
+border:
+1px solid rgba(255,255,255,0.1);
+
+}
+
+#display {
+
+  width: 95%;
+  padding: 15px;
+  font-size: 22px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: none;
+  text-align: right;
+
+}
+
+.buttons {
+
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+
+}
+
+button {
+
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #243b55;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+
+}
+
+button:hover {
+
+  background: #3a6073;
+  transform: scale(1.05);
+
+}
+
+.history-panel {
+
+width: 300px;
+height: 600px;
+
+overflow-y: auto;
+
+border-radius: 25px;
+
+padding: 20px;
+
+background: rgba(255,255,255,0.08);
+
+backdrop-filter: blur(20px);
+
+box-shadow:
+0 0 30px rgba(0,255,255,0.2);
+
+border:
+1px solid rgba(255,255,255,0.1);
+
+}
+
+.back-btn {
+
+width: 100%;
+
+margin-bottom: 20px;
+
+background: crimson;
+
+}
+
+.history-panel ul {
+
+  list-style: none;
+  padding: 0;
+
+}
+
+.history-panel li {
+
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+
+}
+
+.clear-btn {
+
+  width: 100%;
+  background: crimson;
+  margin-bottom: 15px;
+
+}
+
+canvas {
+
+  margin-top: 20px;
+  background: white;
+  border-radius: 10px;
+
+}

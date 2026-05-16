@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI Calculator</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="background">
+
+  <span>+</span>
+  <span>−</span>
+  <span>×</span>
+  <span>÷</span>
+  <span>√</span>
+  <span>π</span>
+  <span>∑</span>
+  <span>∫</span>
+  <span>sin</span>
+  <span>cos</span>
+  <span>tan</span>
+  <span>log</span>
+  <span>∞</span>
+  <span>∆</span>
+
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">
+  ☰
+</div>
+
+<div class="sidebar" id="sidebar">
+
+  
+
+
+  <button onclick="setMode('Standard')">Standard</button>
+
+  <button onclick="setMode('Scientific')">Scientific</button>
+
+  <button onclick="setMode('Logical')">Logical</button>
+
+  <button onclick="setMode('Algorithmic')">Algorithmic</button>
+
+  <button onclick="setMode('Trigonometry')">Trigonometry</button>
+
+  <button class="back-btn" onclick="toggleMenu()">
+⬅ Back
+</button>
+
+</div>
+
+<div class="main-container">
+
+  <div class="calculator">
+
+    <h1>🤖 AI Calculator</h1>
+
+    <h3 id="modeTitle">Scientific Mode</h3>
+
+    <input type="text" id="display" placeholder="Enter calculation">
+
+    <div class="buttons">
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('Math.sqrt(')">√</button>
+      <button onclick="appendValue('Math.pow(')">xʸ</button>
+      <button onclick="appendValue('Math.sin(')">sin</button>
+      <button onclick="appendValue('Math.cos(')">cos</button>
+
+      <button onclick="appendValue('Math.tan(')">tan</button>
+      <button onclick="appendValue('Math.log10(')">log</button>
+      <button onclick="appendValue('Math.PI')">π</button>
+      <button onclick="appendValue('Math.E')">e</button>
+
+      <button onclick="appendValue('%')">%</button>
+      <button onclick="appendValue('(')">(</button>
+      <button onclick="appendValue(')')">)</button>
+      <button onclick="clearDisplay()">C</button>
+
+    </div>
+>
+  </div>
+
+  <div class="history-panel">
+
+    <h2>📜 History</h2>
+
+    <button class="clear-btn" onclick="clearHistory()">
+      Clear History
+    </button>
+
+    <ul id="history"></ul>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
